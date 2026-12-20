@@ -221,9 +221,9 @@ function burst(x, y, z, color) {
 function stepFlight(dt) {
   const k = S.keys;
   const pitchIn = ((k.KeyW || k.ArrowUp) ? 1 : 0) - ((k.KeyS || k.ArrowDown) ? 1 : 0)
-    + (S.drag ? -S.drag.dy * 0.004 : 0);
+    + (S.drag ? -S.drag.dy * 0.8 : 0);
   const rollIn = ((k.KeyD || k.ArrowRight) ? 1 : 0) - ((k.KeyA || k.ArrowLeft) ? 1 : 0)
-    + (S.drag ? S.drag.dx * 0.0035 : 0);
+    + (S.drag ? S.drag.dx * 0.85 : 0);
   if (k.ShiftLeft || k.ShiftRight) S.throttle = clamp(S.throttle + dt * 0.55, 0, 1);
   if (k.ControlLeft || k.ControlRight) S.throttle = clamp(S.throttle - dt * 0.55, 0, 1);
 
